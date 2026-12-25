@@ -13,6 +13,7 @@
   --link: #5b2fc9;
   --pill: #b9f24b;
   --pill-text: #1d1235;
+  --wall-text: #ffffff;
 
   /* The header goes on where the picture ends: these colors are from its edges. */
   --wall-top: #4c34ae;
@@ -54,7 +55,7 @@ header {
     linear-gradient(to right, var(--floor-left) var(--picture-left), var(--floor-right) var(--picture-right))
       bottom / 100% calc(var(--pets) * 0.3875) no-repeat,
     linear-gradient(to top, var(--wall) calc(var(--pets) * 0.4), var(--wall-top) var(--pets));
-  color: #ffffff;
+  color: var(--wall-text);
 }
 
 header .column {
@@ -80,8 +81,8 @@ header img {
   width: var(--pets);
   height: var(--pets);
   /* Fades out at the sides and at the top, so that no edge shows on the wall. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 94%, transparent), linear-gradient(transparent, #000 22%);
-  mask-image: linear-gradient(to right, transparent, #000 9%, #000 94%, transparent), linear-gradient(transparent, #000 22%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 9%, black 94%, transparent), linear-gradient(transparent, black 22%);
+  mask-image: linear-gradient(to right, transparent, black 9%, black 94%, transparent), linear-gradient(transparent, black 22%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }

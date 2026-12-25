@@ -78,6 +78,14 @@ test('the links lead to the five approved addresses and nowhere else', () => {
   ]);
 });
 
+// Meta's crawler has to be able to read the policy, and so does everybody else.
+test("nothing keeps readers or Meta's crawler away from the text", () => {
+  const page = html();
+  assert.doesNotMatch(page, /<meta\b[^>]*(?:robots|noindex)/i, 'crawlers are sent away');
+  assert.doesNotMatch(page, /<[^>]*\shidden\b/i, 'a part of the page is hidden');
+  assert.doesNotMatch(page, /<!--/, 'a comment can swallow a part of the page');
+});
+
 test('the page loads nothing from outside and has no script, form or cookie', () => {
   const page = html();
   for (const name of ['script', 'form', 'input', 'iframe', 'object', 'embed', 'video', 'audio', 'base']) {
@@ -161,6 +169,13 @@ test('the pictures carry no text, camera or program data', () => {
   }
   const extra = markers.filter((marker) => (marker >= 0xe1 && marker <= 0xef) || marker === 0xfe);
   assert.deepEqual(extra.map((marker) => marker.toString(16)), []);
+});
+
+test('every color of the page is a variable', () => {
+  const style = html().match(/<style>([\s\S]*?)<\/style>/)?.[1];
+  assert.ok(style, 'the page has no style');
+  const rules = style.replace(/--[\w-]+\s*:[^;]*;/g, '');
+  assert.deepEqual(rules.match(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/gi) ?? [], []);
 });
 
 test('screen readers and phones get what they need', () => {
