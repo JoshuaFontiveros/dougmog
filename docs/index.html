@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DougMog studio: privacy, data deletion and terms</title>
+<link rel="icon" href="pets.jpg">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --text: #1d1235;
+  --link: #5b2fc9;
+  --pill: #b9f24b;
+  --pill-text: #1d1235;
+  --wall-text: #ffffff;
+
+  /* The header goes on where the picture ends: these colors are from its edges. */
+  --wall-top: #4c34ae;
+  --wall: #553bc0;
+  --floor-left: #8c74fe;
+  --floor-right: #ad9dfe;
+  --pets: 15rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1d1235;
+    --text: #f1edff;
+    --link: #c3b5ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.column {
+  width: min(100% - 2.5rem, 42rem);
+  margin-inline: auto;
+}
+
+/* The floor starts at 38.75% of the picture's height, counted from below. */
+header {
+  --picture-left: calc(100% - 1.25rem - var(--pets));
+  --picture-right: calc(100% - 1.25rem);
+  background:
+    linear-gradient(to right, var(--floor-left) var(--picture-left), var(--floor-right) var(--picture-right))
+      bottom / 100% calc(var(--pets) * 0.3875) no-repeat,
+    linear-gradient(to top, var(--wall) calc(var(--pets) * 0.4), var(--wall-top) var(--pets));
+  color: var(--wall-text);
+}
+
+header .column {
+  display: grid;
+  padding-top: 1.75rem;
+}
+
+h1, h2 {
+  font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 { margin: 0; font-size: 2.25rem; }
+
+header p { margin: 0.5rem 0 0; font-size: 1.125rem; line-height: 1.4; }
+
+header img {
+  display: block;
+  justify-self: end;
+  width: var(--pets);
+  height: var(--pets);
+  /* Fades out at the sides and at the top, so that no edge shows on the wall. */
+  -webkit-mask-image: linear-gradient(to right, transparent, black 9%, black 94%, transparent), linear-gradient(transparent, black 22%);
+  mask-image: linear-gradient(to right, transparent, black 9%, black 94%, transparent), linear-gradient(transparent, black 22%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+main { padding-block: 2rem 5rem; }
+
+section { margin-top: 3.5rem; scroll-margin-top: 1.5rem; }
+
+/* The section that a link leads to gets the green of the words in the videos. */
+h2 {
+  width: fit-content;
+  margin: 0 0 1rem -0.4em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.4em;
+  font-size: 1.75rem;
+}
+
+section:target h2 { background: var(--pill); color: var(--pill-text); }
+
+h3 { margin: 2rem 0 0.5rem; font-size: 1.0625rem; font-weight: 700; }
+
+p, ul, ol { margin: 0 0 1rem; }
+
+p, li { text-wrap: pretty; }
+
+time { white-space: nowrap; }
+
+ul, ol { padding-left: 1.5rem; }
+
+li { margin-bottom: 0.5rem; }
+
+li::marker { color: var(--link); font-weight: 700; }
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+
+a:hover { text-decoration-thickness: 0.15em; }
+
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+/* Wide enough for the pets to stand next to the title. */
+@media (min-width: 46em) {
+  :root { --pets: 20rem; }
+
+  header {
+    --picture-left: calc(50% + 1rem);
+    --picture-right: calc(50% + 21rem);
+  }
+
+  header .column {
+    grid-template: auto 1fr / 1fr var(--pets);
+    column-gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  h1 { padding-top: 1.75rem; font-size: 2.5rem; }
+
+  header img { grid-area: 1 / 2 / 3 / 3; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="column">
+<h1>DougMog studio</h1>
+<p>Privacy, data deletion and terms</p>
+<img src="pets.jpg" width="640" height="640" alt="Doug, a striped cat with an orange collar, and Mog, a white and brown dog with a green scarf">
+</div>
+</header>
+
+<main class="column">
+<p>DougMog studio is a small tool. The owner of the <a href="https://www.facebook.com/douglasmoggie">DougMog page on Facebook</a> uses it to post videos and to look after the comments. Nobody else can use it, and nobody can sign up for it. It is not part of Meta or Facebook.</p>
+<p>On this page, "we" means the owner of the DougMog page. Last changed: <time datetime="2026-12-25">25 December 2026</time>.</p>
+
+<section id="privacy">
+<h2>Privacy policy</h2>
+
+<h3>What the tool reads</h3>
+<p>Only what is on the DougMog page:</p>
+<ul>
+<li>Comments: the text, the name of the person who wrote it, the number Facebook uses for that person, the time, and how many likes and replies it has.</li>
+<li>Our own posts and reels.</li>
+<li>Totals, such as views, follows and reactions. They don't tell us who you are.</li>
+</ul>
+<p>The tool doesn't read private messages, friend lists or anything else from your profile.</p>
+
+<h3>What we use it for</h3>
+<ul>
+<li>To read and answer comments.</li>
+<li>To hide or delete comments that are spam or that hurt somebody.</li>
+<li>To see which videos people like.</li>
+</ul>
+<p>We decide on every reply and every deletion ourselves. We don't sell this data, and we don't use it for ads.</p>
+
+<h3>Who else gets it</h3>
+<p>Claude, an AI assistant made by Anthropic, helps us read and answer comments. So Anthropic receives the comments and names that we look at with it. What Anthropic does with them is in <a href="https://www.anthropic.com/legal/privacy">its privacy policy</a>. The comments are also on Facebook, where <a href="https://www.facebook.com/privacy/policy/">Meta's privacy policy</a> applies. We give this data to nobody else, unless the law requires it.</p>
+
+<h3>How long we keep it</h3>
+<p>The tool has no database. Our chats with Claude can contain comments. They are stored on our own computer and deleted after about 30 days. Comments stay on Facebook until you, we or Facebook delete them.</p>
+
+<h3>Your rights</h3>
+<p>You can ask us what we have about you, and you can ask us to correct or delete it.</p>
+
+<h3>This web page</h3>
+<p>It has no cookies, no forms and no tracking. GitHub hosts it and stores the IP address of visitors for security, as <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> explains.</p>
+</section>
+
+<section id="data-deletion">
+<h2>Delete your data</h2>
+<ol>
+<li>Delete your comment on Facebook. Then it is gone from the page, and the tool can't read it any more.</li>
+<li>To have our copies deleted too, send a private message to the <a href="https://www.facebook.com/douglasmoggie">DougMog page</a>. Write "Delete my data" and the name you comment with.</li>
+<li>We delete your comments from the page and from our computer, and we answer you within 30 days.</li>
+</ol>
+<p>For copies at Anthropic, its privacy policy applies.</p>
+</section>
+
+<section id="terms">
+<h2>Terms of service</h2>
+<ul>
+<li>The tool is only for the owner of the DougMog page. There is no account, no fee and no service for other people.</li>
+<li>On the DougMog page itself, <a href="https://www.facebook.com/terms">Facebook's terms</a> apply to you and to us.</li>
+<li>The tool comes as it is. We don't promise that it always works or that it makes no mistakes.</li>
+<li>We can change this page. The date at the top shows the last change.</li>
+<li>Questions? Send a message to the <a href="https://www.facebook.com/douglasmoggie">DougMog page</a>.</li>
+</ul>
+</section>
+</main>
+
+</body>
+</html>
