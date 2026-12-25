@@ -85,6 +85,9 @@ test('the page loads nothing from outside and has no script, form or cookie', ()
   }
   assert.doesNotMatch(page, /\son[a-z]+\s*=|javascript:|http-equiv|@import|srcset/i);
 
+  // Whatever the tag or the style rule: only a link may name another website.
+  assert.doesNotMatch(page.replace(/<a\b[^>]*>/gi, ''), /\/\//);
+
   const loaded = [
     ...tags(page, 'link').map((tag) => attribute(tag, 'href')),
     ...tags(page, 'img').map((tag) => attribute(tag, 'src')),
@@ -106,12 +109,14 @@ test('no file, commit or tag contains an email address', () => {
   for (const published of [PAGE, PICTURE, ICON]) {
     assert.ok(files.includes(published), `${published} is not among the searched files`);
   }
+  assert.deepEqual(addresses(files.join('\n')), [], 'the name of a file contains an address');
   for (const path of files) {
     assert.deepEqual(addresses(read(path).toString('latin1')), [], `${path} contains an address`);
   }
 
   // Everything that was ever committed, also what a later commit removed.
   const objects = git('rev-list', '--all', '--objects').split('\n').filter(Boolean);
+  assert.deepEqual(addresses(objects.join('\n')), [], 'the history has one in the name of a file');
   for (const line of objects) {
     const id = line.split(' ')[0];
     const type = git('cat-file', '-t', id).trim();
