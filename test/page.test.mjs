@@ -51,7 +51,7 @@ test('the three addresses for the app settings each lead to one section', () => 
 // Section 4 of the Meta Platform Terms asks for each of these answers.
 test('the policy answers what, why, who else, how long and how to delete', () => {
   const policy = section('privacy');
-  assert.match(part(policy, 'What the tool reads'), /name of the person.*number Facebook uses/);
+  assert.match(part(policy, 'What the tool reads'), /name of the person.*number Facebook, YouTube or Instagram uses/);
   assert.match(part(policy, 'What we use it for'), /answer comments/);
   assert.match(part(policy, 'Who else gets it'), /Anthropic receives the comments and names/);
   assert.match(part(policy, 'How long we keep it'), /30 days/);
@@ -67,14 +67,62 @@ test('the policy names Claude and the company behind it', () => {
   assert.match(text(section('privacy')), /Claude, an AI assistant made by Anthropic/);
 });
 
-test('the links lead to the five approved addresses and nowhere else', () => {
+// Section III.A and III.E.4 of the YouTube API Services Developer Policies ask for each of these, with exactly these addresses:
+// https://developers.google.com/youtube/terms/developer-policies, read on 2026-12-30.
+test('the policy says what YouTube asks for', () => {
+  const policy = section('privacy');
+  assert.match(part(policy, 'YouTube'), /uses YouTube API Services/);
+  assert.match(part(policy, 'YouTube'), /take that access back/);
+  for (const address of ['http://www.google.com/policies/privacy', 'https://security.google.com/settings/security/permissions']) {
+    assert.ok(policy.includes(`href="${address}"`), `the policy has no link to ${address}`);
+  }
+  assert.match(part(policy, 'Who else gets it'), /YouTube, where Google's privacy policy applies/);
+
+  const kept = part(policy, 'How long we keep it');
+  assert.match(kept, /numbers of our own videos.*as long as we need them/);
+  assert.match(kept, /No comment and no name of a person who wrote one is in these files/);
+  assert.match(kept, /take the tool's access to a channel back.*within 30 days/);
+
+  const rights = policy.slice(policy.indexOf('Your rights'));
+  assert.match(text(rights), /questions or complaints.*private message/);
+  assert.match(rights, /href="https:\/\/www\.facebook\.com\/douglasmoggie"/);
+
+  const deletion = text(section('data-deletion'));
+  assert.match(deletion, /from YouTube.*within 7 days/);
+  assert.match(deletion, /does not delete anything on YouTube/);
+
+  const terms = section('terms');
+  assert.ok(terms.includes('href="https://www.youtube.com/t/terms"'), 'the terms have no link to those of YouTube');
+  assert.match(text(terms), /agree to be bound by YouTube's Terms of Service/);
+});
+
+test('the page is about all three platforms, and belongs to none of them', () => {
+  const intro = text(html().match(/<main[^>]*>([\s\S]*?)<section/)?.[1] ?? '');
+  assert.match(intro, /on Facebook, YouTube and Instagram/);
+  assert.match(intro, /not part of Meta, Facebook, Instagram, Google or YouTube/);
+  assert.match(text(section('data-deletion')), /Delete your comment where you wrote it: on Facebook, YouTube or Instagram/);
+});
+
+test('the date of the last change says the same to people and to programs', () => {
+  const [, given, shown] = html().match(/<time datetime="(\d{4}-\d{2}-\d{2})">([^<]+)<\/time>/) ?? [];
+  assert.ok(given, 'the page has no date');
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const [year, month, day] = given.split('-').map(Number);
+  assert.equal(shown, `${day} ${months[month - 1]} ${year}`);
+  assert.ok(given >= '2026-12-30', 'the page changed on 2026-12-30, and the date is older');
+});
+
+test('the links lead to the eight approved addresses and nowhere else', () => {
   const links = tags(html(), 'a').map((tag) => attribute(tag, 'href'));
   assert.deepEqual([...new Set(links)].sort(), [
+    'http://www.google.com/policies/privacy',
     'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+    'https://security.google.com/settings/security/permissions',
     'https://www.anthropic.com/legal/privacy',
     'https://www.facebook.com/douglasmoggie',
     'https://www.facebook.com/privacy/policy/',
     'https://www.facebook.com/terms',
+    'https://www.youtube.com/t/terms',
   ]);
 });
 
